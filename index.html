@@ -1,0 +1,170 @@
+<!-- Replace index.html with this Modern UI -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventory Pro</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI, sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+padding:30px;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.title{
+font-size:34px;
+font-weight:bold;
+}
+
+.status{
+padding:10px 18px;
+border-radius:30px;
+font-weight:bold;
+background:#16a34a;
+}
+
+.card{
+background:#1e293b;
+padding:25px;
+border-radius:18px;
+box-shadow:0 10px 25px rgba(0,0,0,.3);
+margin-bottom:25px;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr 1fr auto auto;
+gap:15px;
+}
+
+input{
+padding:14px;
+border:none;
+border-radius:10px;
+font-size:16px;
+outline:none;
+}
+
+button{
+padding:14px 20px;
+border:none;
+border-radius:10px;
+font-size:15px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.add-btn{
+background:#2563eb;
+color:white;
+}
+
+.view-btn{
+background:#14b8a6;
+color:white;
+}
+
+button:hover{
+transform:translateY(-2px);
+opacity:.9;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+th,td{
+padding:14px;
+text-align:left;
+border-bottom:1px solid #334155;
+}
+
+th{
+color:#94a3b8;
+}
+
+tr:hover{
+background:#334155;
+}
+
+.footer{
+margin-top:20px;
+color:#94a3b8;
+font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<div class="title">📦 Inventory Dashboard</div>
+<div class="status" id="status">Online</div>
+</div>
+
+<div class="card">
+<div class="form-grid">
+<input type="text" id="name" placeholder="Product Name">
+<input type="number" id="qty" placeholder="Quantity">
+<input type="number" id="price" placeholder="Price">
+<button class="add-btn" onclick="addProduct()">+ Add</button>
+<button class="view-btn" onclick="loadProducts()">View</button>
+</div>
+</div>
+
+<div class="card">
+<h2>Products</h2>
+
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Qty</th>
+<th>Price</th>
+<th>Sync</th>
+</tr>
+</thead>
+
+<tbody id="list"></tbody>
+
+</table>
+
+<div class="footer">
+Offline data auto syncs when internet is available.
+</div>
+
+</div>
+
+</div>
+
+<script src="renderer.js"></script>
+
+</body>
+</html>

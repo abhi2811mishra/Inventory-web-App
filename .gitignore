@@ -1,0 +1,4 @@
+node_modules
+dist
+inventory.db
+package-lock.json
